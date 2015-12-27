@@ -35,5 +35,16 @@
 
     Can you tell why these these records marked as outliers?
 
+ 5. *Try it yourself.* Repeat the analysis to find records with low temperature readings.
+    - Note: you can also try finding multiple metrics of interest at once.
+
+## MacroBase Command Line
+
+ 1. Running batch analysis: `bin/batch.sh` repeats the above, but using a pre-configured set of tables and columns. The configuration is stored in `conf/batch.yaml`. You likely need to edit `batch.yaml` to work for the `sensor_data` dataset.
+   - Note: you can change the configuration file! `batch.sh` is just a thin wrapper for `macrobase.MacroBase batch <CONFIG_FILE>`
+
+ 2. Running streaming analysis: `bin/streaming.sh` performs a similar task using a one-pass streaming algorithm. There are considerably more parameters here to explore.
+   - Note: again, you can change the configuration `macrobase.MacroBase streaming <CONFIG_FILE>`
+
 
    
