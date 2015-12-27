@@ -34,6 +34,8 @@
 <img src="img/tutorial/analysis-explore.png" width="600">
 
     Can you tell why these these records marked as outliers?
+   
+   - Note: in the future, we'd like to add histograms to the summary screen so that it's more clear why records are marked as such as well as how they differ from the inlier distribution.
 
  5. *Try it yourself.* Repeat the analysis to find records with low temperature readings.
     - Note: you can also try finding multiple metrics of interest at once.
