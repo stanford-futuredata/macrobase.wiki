@@ -11,5 +11,5 @@
 
 ## MacroBase GUI
  1. *Configure the data source.* MacroBase pulls data from a view defined by the 'Base Query' field. For our demo data, set 'Base Query' to `SELECT * FROM sensor_data;` and press `submit`.
-<img src="img/tutorial/basequery-demo.png" height="200">
+<img src="img/tutorial/basequery-demo.png" width="400">
  2. *Explore some sample data.* You can explore a sample of the data by pressing `sample`.
