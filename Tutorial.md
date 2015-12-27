@@ -7,5 +7,5 @@
  3. Load some data. Set up a postgres server on localhost with a database named `postgres`. Then run `python scripts/load_demo.py`.
    - Note: to manually inspect the data: `psql postgres` then run `\d sensor_data;` or `SELECT * FROM sensor_data LIMIT 10;`
  4. Start the MacroBase server: `bin/server.sh`
- 5. Open <a href="localhost:8080">http://localhost:8080/</a> in your browser.
+ 5. Open [http://localhost:8080/](http://localhost:8080/) in your browser.
 
