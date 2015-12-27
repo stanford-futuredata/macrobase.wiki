@@ -13,3 +13,12 @@
  1. *Configure the data source.* MacroBase pulls data from a view defined by the 'Base Query' field. For our demo data, set 'Base Query' to `SELECT * FROM sensor_data;` and press `submit`.
 <img src="img/tutorial/basequery-demo.png" width="400">
  2. *Explore some sample data.* You can explore a sample of the data by pressing `sample`.
+<img src="img/tutorial/explore.png" width="800">
+   - Note: you can hide columns by clicking on their header name, or unhide them by clicking on their names in the 'Hidden Columns' list. You can hide all columns by clicking 'mark all' and unhide all by clicking 'clear'.
+<img src="img/tutorial/explore-hidden.png" width="800">
+   - Note: you can fetch more rows by clicking 'more rows' at the bottom of the page.
+3. *Analyze some data.* Let's say we want to find sensors with high power drain. We first select the 'power drain' column and mark it as a "Hi" 'Target Metric' by clicking the corresponding up arrow. We can correlate readings with high power drains with other attributes. Select the 'device_id', 'state', 'model', and 'firmware_version' columns as "Clustering Attributes" to correlate with by clicking the corresponding "+" button. Your screen should look like this:
+<img src="img/tutorial/power-selected.png" width="800">
+
+
+   
