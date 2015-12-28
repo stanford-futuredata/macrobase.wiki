@@ -23,7 +23,7 @@
  4. *Perform analysis.* Click the 'analyze' button. In a few seconds, you should see your results below, like this:
 <img src="img/tutorial/analysis-result.png" width="600">
 
- What we see is that we found 1% of records to have high power drain readings. The list below shows attribute-value combinations that were highly correlated with high power drain readings; in our case, we only found one: "device_id" = 2040, "model" = M204, state = "AR", "firmware_version" = 0.3.1.
+ What we see is that we found 1012 records with high power drain readings. The list below shows attribute-value combinations that were highly correlated with high power drain readings; in our case, we only found one: "device_id" = 2040, "model" = M204, state = "AR", "firmware_version" = 0.3.1.
 
    - What do the statistics mean?
       - *Support* is the proportion of records marked as outliers that contained this attribute combination. Theoretical minimum is 0 (no outliers had this pattern), maximum is 1 (all outlier records matched).
