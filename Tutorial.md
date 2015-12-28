@@ -19,11 +19,13 @@
    - Note: you can fetch more rows by clicking 'more rows' at the bottom of the page.
  3. *Select columns for analysis.* Let's say we want to find sensors with high power drain. We first select the 'power drain' column and mark it as a "Hi" 'Target Metric' by clicking the corresponding up arrow. We can correlate readings with high power drains with other attributes. Select the 'device_id', 'state', 'model', and 'firmware_version' columns as "Clustering Attributes" to correlate with by clicking the corresponding "+" button. Your screen should look like this:
 <img src="img/tutorial/power-selected.png" width="800">
+   - Note: currently, we limit clustering attributes to categorical data (i.e., anything that would work for an enum type) instead of looking at continuous values (e.g., any points within a 50 mile radius of a given data point).
+   - Note: we also require users to specify which attributes and metrics they are interested in, as well as which metrics are low and high. In the future, we can consider automatically suggesting "interesting groupings" for users.
 
  4. *Perform analysis.* Click the 'analyze' button. In a few seconds, you should see your results below, like this:
 <img src="img/tutorial/analysis-result.png" width="600">
 
- What we see is that we found 1012 records with high power drain readings. The list below shows attribute-value combinations that were highly correlated with high power drain readings; in our case, we only found one: "device_id" = 2040, "model" = M204, state = "AR", "firmware_version" = 0.3.1.
+ What we see is that we found 1012 records with high power drain readings. The list below shows attribute-value combinations that were highly correlated with high power drain readings; in this scenario, we only found one group: (device_id = 2040, model = M204, state = AR, firmware_version = 0.3.1).
 
    - What do the statistics mean?
       - *Support* is the proportion of records marked as outliers that contained this attribute combination. Theoretical minimum is 0 (no outliers had this pattern), maximum is 1 (all outlier records matched).
