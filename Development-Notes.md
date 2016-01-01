@@ -30,6 +30,7 @@ The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postg
     export PATH="/data/pbailis/bin:$PATH"
     export PGDATA=/data/pbailis/pgdata
     export PGPORT=5050
+    export PGHOST=localhost
     export JAVA_OPTS="-Ddw.dbUrl=//localhost:$PGPORT/postgres -Xms128m -Xmx16G"
 
 An rwx copy of the `stanford-futuredata/macrobase` repo is in `/data/pbailis/macrobase`.
