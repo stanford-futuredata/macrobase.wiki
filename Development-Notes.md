@@ -2,7 +2,7 @@
 
 From Deepak:
 
-"My workflow looks something like this. (Here I'm assuming that I'm on some branch wip, and I have two remotes -- deepakn94 which is my personal remote, and origin which is *the* remote (pointing to stanford-future-data/macrobase)"
+"My workflow looks something like this. (Here I'm assuming that I'm on some branch wip and origin points to stanford-future-data/macrobase)"
 
     // I'm currently on branch wip; get latest changes from origin
     git fetch origin
