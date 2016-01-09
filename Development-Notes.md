@@ -37,7 +37,7 @@ The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postg
 
 An rwx copy of the `stanford-futuredata/macrobase` repo is in `/data/pbailis/macrobase`.
 
-# Parquet Conversion via Spark SQL
+## Parquet Conversion via Spark SQL
 
 PostgreSQL is slow for sparse column accesses, so we use Spark SQL to convert each table to Parquet, a columnar storage format.
 
