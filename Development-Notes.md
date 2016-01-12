@@ -36,6 +36,7 @@ The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postg
     export JAVA_OPTS="-Ddw.dbUrl=//localhost:$PGPORT/postgres -Xms128m -Xmx16G"
 
 An rwx copy of the `stanford-futuredata/macrobase` repo is in `/data/pbailis/macrobase`.
+A description of the Postgres tables is in `/data/pbailis/dataset-descriptions.txt`.
 
 ## Parquet Conversion via Spark SQL
 
