@@ -51,4 +51,11 @@
    - Note: again, you can change the configuration `macrobase.MacroBase streaming <CONFIG_FILE>`
 
 
+## Running benchmarks and producing plots
+
+ 1. Running benchmarks is easy: just run `python execute_workflows.py` within the `bench` sub-directory. You can pick the workflows to run in `bench/config_parameters.py`. Please specify where the workflow is a batch or streaming job, its name, what the target attributes are, what the high and low metrics are, and what the base query is. In addition, `execute_workflows.py` sweeps over the parameters provided in `bench/sweeping_parameters.py`. Provide the name of the parameter, along with the range of parameters that you want to explore. (The dict can be left empty if you do not want to sweep over any parameters)
+
+ 2. To produce plots, pipe the output of the `execute_workflows.py` script to a file (eg, `results.txt`), then run `python produce_plots.py <results_file> <expected_output_directory>`. Be sure to choose the workloads you're interested in seeing graphs of. A graph will be produced for every swept parameter, with each graph containing as many lines as number of workloads chosen.
+
+Note: All scripts should be run from the `bench/` sub-directory within `macrobase`.
    
