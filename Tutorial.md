@@ -5,12 +5,12 @@
     - Note: if you update pom.xml, you can also run `mvn dependency:copy-dependencies` instead of `mvn package`.
     - Note: your IDE should have an option to import an existing Maven project. Point the import tool at `macrobase/pom.xml`.
  3. *Load some data.* Set up a postgres server on localhost with a database named `postgres`. Then run `python scripts/load_demo.py`.
-   - Note: to manually inspect the data: `psql postgres` then run `\d sensor_data;` or `SELECT * FROM sensor_data LIMIT 10;`
+   - Note: to manually inspect the data: `psql postgres` then run `\d sensor_data_demo;` or `SELECT * FROM sensor_data_demo LIMIT 10;`
  4. *Start the MacroBase server:* `bin/server.sh`
  5. *Connect to the GUI:* Open [http://localhost:8080/](http://localhost:8080/) in your browser.
 
 ## MacroBase GUI
- 1. *Configure the data source.* MacroBase pulls data from a view defined by the 'Base Query' field. For our demo data, set 'Base Query' to `SELECT * FROM sensor_data;` and press `submit`.
+ 1. *Configure the data source.* MacroBase pulls data from a view defined by the 'Base Query' field. For our demo data, set 'Base Query' to `SELECT * FROM sensor_data_demo;` and press `submit`.
 <img src="img/tutorial/basequery-demo.png" width="400">
  2. *Explore some sample data.* You can explore a sample of the data by pressing `sample`.
 <img src="img/tutorial/explore.png" width="800">
@@ -44,7 +44,7 @@
 
 ## MacroBase Command Line
 
- 1. Running batch analysis: `bin/batch.sh` repeats the above, but using a pre-configured set of tables and columns. The configuration is stored in `conf/batch.yaml`. You likely need to edit `batch.yaml` to work for the `sensor_data` dataset.
+ 1. Running batch analysis: `bin/batch.sh` repeats the above, but using a pre-configured set of tables and columns. The configuration is stored in `conf/batch.yaml`. You likely need to edit `batch.yaml` to work for the `sensor_data_demo` dataset.
    - Note: you can change the configuration file! `batch.sh` is just a thin wrapper for `macrobase.MacroBase batch <CONFIG_FILE>`
 
  2. Running streaming analysis: `bin/streaming.sh` performs a similar task using a one-pass streaming algorithm. There are considerably more parameters here to explore.

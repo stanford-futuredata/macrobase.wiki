@@ -15,6 +15,8 @@ From Deepak:
     // Now can push to origin/master
     git push origin master
 
+
+
 ## Profiling
 
 Oracle recently released their Java Mission Control software, which is available on Mac OS X. To find the appropriate command, run `find /Library/Java -name jmc`. To run a Java program with their 'Flight Recorder' enabled, append `-XX:+UnlockCommercialFeatures -XX:+FlightRecorder` to the JVM arguments. `bin/profile/profile_streaming.sh` provides an example.
@@ -25,7 +27,7 @@ Clone the repo (`git clone https://github.com/stanford-futuredata/macrobase.wiki
 
 ## MIT ISTC Setup
 
-The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postgres. As a possibly temporary workaround, I have installed binaries locally on the **istc3** host in `/data/pbailis/bin` and have set up a Postgres 9.5 instance in `/data/pbailis/pgdata` running on port 5050. For everything to work correctly, please copy the following to your `.bashrc`, or just copy mine from `~/pbailis/.bashrc`:
+The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postgres. As a possibly temporary workaround, I have installed binaries locally on the **istc9** host in `/data/pbailis/bin` and have set up a Postgres 9.5 instance in `/data/pbailis/pgdata` running on port 5050. For everything to work correctly, please copy the following to your `.bashrc`, or just copy mine from `~/pbailis/.bashrc` (and make sure to add `source ~/.bashrc` to `.bash_profile`):
 
     export PATH="/data/pbailis/bin:$PATH"
     export PGDATA=/data/pbailis/pgdata
@@ -34,3 +36,22 @@ The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postg
     export JAVA_OPTS="-Ddw.dbUrl=//localhost:$PGPORT/postgres -Xms128m -Xmx16G"
 
 An rwx copy of the `stanford-futuredata/macrobase` repo is in `/data/pbailis/macrobase`.
+You should have your own directory in `/data/` from which you can also clone the repo (``git clone git@github.com:stanford-futuredata/macrobase.git /data/`whoami` ``) and work privately.
+
+A description of the Postgres tables is in `/data/pbailis/dataset-descriptions.txt`.
+
+## Parquet Conversion via Spark SQL
+
+PostgreSQL is slow for sparse column accesses, so we use Spark SQL to convert each table to Parquet, a columnar storage format.
+
+In the UNIX shell, run:
+
+    SPARK_CLASSPATH=postgresql-9.4.1207.jre6.jar bin/spark-shell --driver-memory 50G --executor-memory 50G --executor-cores 64
+
+In the Spark shell, run (replacing `List()` with your list of tables):
+
+    for(table <- List("campaign_expenditures", "fed_disbursements", "hubway_trips", "milan_telecom", "sensor_data_demo", "joined_cmt_data", "uk_road_accidents")) {
+        println(s"Loading $table")
+        var jdbcDF = sqlContext.load("jdbc", Map("url" -> "jdbc:postgresql://localhost:5050/postgres", "dbtable" -> table))
+        jdbcDF.select("*").write.format("parquet").save(s"$table.parquet")
+    }
