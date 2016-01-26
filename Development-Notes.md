@@ -7,6 +7,7 @@ From Deepak:
     // I'm currently on branch wip; get latest changes from origin
     git fetch origin
     // Rebase change in wip on top of the existing master
+    // ... or git pull --rebase
     git rebase -i origin/master
     // Get back to master
     git checkout master
