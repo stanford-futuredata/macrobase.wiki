@@ -28,7 +28,7 @@ Clone the repo (`git clone https://github.com/stanford-futuredata/macrobase.wiki
 
 ## MIT ISTC Setup
 
-The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postgres. As a possibly temporary workaround, I have installed binaries locally on the **istc9** host in `/data/pbailis/bin` and have set up a Postgres 9.5 instance in `/data/pbailis/pgdata` running on port 5050. For everything to work correctly, please copy the following to your `.bashrc`, or just copy mine from `~/pbailis/.bashrc` (and make sure to add `source ~/.bashrc` to `.bash_profile`):
+The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postgres. As a possibly temporary workaround, I have installed binaries locally on the **istc3** host in `/data/pbailis/bin` and have set up a Postgres 9.5 instance in `/data/pbailis/pgdata` running on port 5050. For everything to work correctly, please copy the following to your `.bashrc`, or just copy mine from `~/pbailis/.bashrc` (and make sure to add `source ~/.bashrc` to `.bash_profile`):
 
     export PATH="/data/pbailis/bin:$PATH"
     export PGDATA=/data/pbailis/pgdata
