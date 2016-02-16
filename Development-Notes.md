@@ -1,3 +1,8 @@
+## Testing
+
+To view test coverage:
+`mvn test jacoco:report; open target/site/jacoco/index.html`
+
 ## Git Workflow
 
 From Deepak:
