@@ -3,7 +3,7 @@
 To view test coverage:
 `mvn test jacoco:report; open target/site/jacoco/index.html`
 
-We're also [on coveralls.io](coveralls.io).
+We're also [on coveralls.io](https://coveralls.io/github/stanford-futuredata/macrobase).
 
 ## Diagnostics
 
