@@ -3,6 +3,8 @@
 To view test coverage:
 `mvn test jacoco:report; open target/site/jacoco/index.html`
 
+We're also [on coveralls.io](coveralls.io).
+
 ## Diagnostics
 
 Diagnostics tools live under `test` in `macrobase.diagnostic`. Add a new instance of a class that extends `ConfiguredCommand<MacroBaseConf>` to the bootstrap in `DiagnosticApplication`, then run `bin/diagnostic.sh <your command name>`.
