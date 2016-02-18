@@ -45,7 +45,7 @@ The MIT ISTC machines don't have Maven, Java 1.8, or the latest version of Postg
     export PGDATA=/data/pbailis/pgdata
     export PGPORT=5050
     export PGHOST=localhost
-    export JAVA_OPTS="-Dmacrobase.loader.db.url=//localhost:$PGPORT/postgres -Xms128m -Xmx16G"
+    export JAVA_OPTS="-Dmacrobase.loader.db.url=localhost:$PGPORT -Xms128m -Xmx16G"
 
 An rwx copy of the `stanford-futuredata/macrobase` repo is in `/data/pbailis/macrobase`.
 You should have your own directory in `/data/` from which you can also clone the repo (``git clone git@github.com:stanford-futuredata/macrobase.git /data/`whoami` ``) and work privately.
