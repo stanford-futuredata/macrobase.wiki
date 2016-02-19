@@ -41,7 +41,7 @@ as outliers.
 
 - `alphaMCD`": This is a *MCD-only* parameter. It is used to control the size of
 the cloud of points sampled from the entire dataset of points. See
-[here][https://tr8dr.wordpress.com/2010/09/24/minimum-covariance-determination/]
+[here](https://tr8dr.wordpress.com/2010/09/24/minimum-covariance-determination/)
 for more details. (In the first example, `alphaMCD = 0.9`.
 
 - `stoppingDeltaMCD`: This is again a *MCD-only* parameter. It is used to control
