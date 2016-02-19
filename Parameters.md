@@ -1,14 +1,14 @@
-This document attempts to describe the important parameters in Macrobase, that
-are relavant to its behavior.
+This document attempts to describe the important parameters in Macrobase that
+affect its behavior.
 
-The following are workload-specific parameters, and need to be specified for
+We first describe workload-specific parameters, that _need_ to be specified for
 every workload. These parameters do not have default values, so Macrobase will
 throw an exception if these aren't specified.
 
 - `taskName`: Human-readable task name, used to identify the workload.
 
 - `targetAttributes`: List of attributes that we're going to group by. These
-must be categorical fields.
+must be categorical.
 
 - `targetLowMetrics`: List of metrics that we're interested in analyzing.
 These metrics have _low_ values, and so we label them as low so that Macrobase's
@@ -18,8 +18,10 @@ reciprocals.
 - `targetHighMetrics`: List of metrics that we're interested in analyzing. These
 metrics have _high_ values, and can be easily separated as is.
 
+All metrics must be floating point numbers.
+
 - `baseQuery`: Query used to specify input data source. Can be used to restrict
-the columns we're looking at, as well as the number of rows.
+the rows or columns Macrobase needs to look at.
 
 The following are generic parameters, used in both our streaming and batching
 workloads.
@@ -40,9 +42,10 @@ then all points with scores greater than the score of the `99%`th point are flag
 as outliers.
 
 - `alphaMCD`": This is a *MCD-only* parameter. It is used to control the size of
-the cloud of points sampled from the entire dataset of points. See
+the cloud of points sampled from the entire dataset of points. In the first
+example described
 [here](https://tr8dr.wordpress.com/2010/09/24/minimum-covariance-determination/)
-for more details. (In the first example, `alphaMCD = 0.9`.
+, `alphaMCD = 0.9`, for example.
 
 - `stoppingDeltaMCD`: This is again a *MCD-only* parameter. It is used to control
 the stopping condition in the training phase of MCD.
@@ -53,11 +56,15 @@ streaming workloads.
 
 - `inputReservoirSize`: Controls the number of points we sample from the
 input data stream. Whenever we train our outlier detection model, we use
-the tuples that are currently in the input reservoir.
+the tuples that are currently in the input reservoir. The larger this parameter,
+the more context our detection algorithms will have in the training phase. (and
+consequently, the longer the training phase will take)
 
-- `scoreReservoirSize`: Controls the number of points we samples from the
+- `scoreReservoirSize`: Controls the number of points we sample from the
 scored data stream. Used to estimate the threhold score when `usePercentile`
-(described above) is set to `true`.
+(described above) is set to `true`. The larger this parameter, the more accurate
+the chosen threshold will be. (although we would need to spend more time keeping
+the reservoir sorted)
 
 - `summaryRefreshPeriod`: Unused parameter.
 
