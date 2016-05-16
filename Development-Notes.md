@@ -1,3 +1,15 @@
+## Changing the server ports
+
+In `conf/macrobase.yaml`:
+
+    server:
+        applicationConnectors:
+            - type: http
+              port: 6666
+        adminConnectors:
+            - type: http
+              port: 6667
+
 ## Testing
 
 To view test coverage:
