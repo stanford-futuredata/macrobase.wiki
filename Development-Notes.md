@@ -11,11 +11,9 @@ Diagnostics tools live under `test` in `macrobase.diagnostic`. Add a new instanc
 
 ## Git Workflow
 
-From Deepak:
+To merge a PR, don't just click `Merge pull request`. Instead, follow the following rebase steps and push directly to master:
 
-"My workflow looks something like this. (Here I'm assuming that I'm on some branch wip and origin points to stanford-future-data/macrobase)"
-
-    // I'm currently on branch wip; get latest changes from origin
+    // Say you're currently on branch wip; get latest changes from origin
     git fetch origin
     // Rebase change in wip on top of the existing master
     // ... or git pull --rebase
