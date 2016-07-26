@@ -1,5 +1,7 @@
 This is a work in progress.
 
+If you're just getting started, please check out the [Tutorial](https://github.com/stanford-futuredata/macrobase/wiki/Tutorial).
+
 ## Running from the command line
 
 Many MacroBase features, such as the CSV loader, need to be run from the command line. To run from the command line, from the root of the macrobase source tree, run the command 'bin/batch.sh conf/batch.yaml'.
