@@ -28,6 +28,10 @@ The file `conf/batch.yaml` (which you can replace with another) describes the ac
 
 You can override the configuration file by passing in additional command line arguments to Java; for example, `-Dmacrobase.loader.db.url=localhost:9999`. The MacroBase scripts check for these arguments automatically in the `JAVA_OPTS` environment variable.
 
+## Common configuration flags
+
+You can find a guide to common configuration options in the `docs/` directory in the repo: [link](https://github.com/stanford-futuredata/macrobase/blob/master/docs/parameters_desc.md)
+
 ## Connecting to other data sources
 
 *PostgreSQL and MySQL:* MacroBase has built-in support for analyzing PostgreSQL and MySQL databases. By default, MacroBase's UI attempts to connect to a PostgreSQL database. To instead connect to a MySQL database, add the following line to your configuration file (for the server, `conf/macrobase.yaml`):
