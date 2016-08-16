@@ -8,7 +8,7 @@ In addition to SQL, MacroBase's UI also supports limited interaction with CSV (C
 
 To analyze a CSV file, enter the file name in the 'Base query' field, starting with `csv://`, then press the 'Submit' button. For example, if we wanted to analyze a file called `my_file.csv` located in directory `lake/data/pb`, we would enter `csv://lake/data/pb/my_file.csv` into the 'Base query' field of the UI, then press 'Submit'. Select attributes and metrics just like in SQL before, then press 'Analyze'.
 
-Although the buttons for plotting will appear, MacroBase will not perform plotting or explanation and will likely display an error instead.
+Although the buttons for plotting will appear, MacroBase will not perform plotting or explanation and will likely display an error if you attempt to plot a CSV file.
 
 ## A note on GUI Configuration
 
