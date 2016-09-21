@@ -1,4 +1,8 @@
-## To build and start the server
+# Tutorial
+
+MacroBase provides a range of functionality, including exploratory data analysis and specialized operators for data types including time-series and images. The easiest way to interact with the system is via the exploratory GUI, which we describe below. Most of the advanced functionality hasn't yet made its way to the GUI, so the best way to access it is by emailing us or poking around the repo.
+
+## To build and start the GUI server
  1. *Clone the repo:* `git clone https://github.com/stanford-futuredata/macrobase.git`
  2. *Build MacroBase:* `cd macrobase; mvn package`
     - Note: after the first build, `mvn compile` should be sufficient.
@@ -9,7 +13,7 @@
  4. *Start the MacroBase server:* `bin/server.sh`
  5. *Connect to the GUI:* Open [http://localhost:8080/](http://localhost:8080/) in your browser.
 
-## MacroBase GUI
+## MacroBase Exploratory GUI
  1. *Configure the data source.* MacroBase pulls data from a view defined by the 'Base Query' field. For our demo data, set 'Base Query' to `SELECT * FROM sensor_data_demo;` and press `submit`.
 <img src="img/tutorial/basequery-demo.png" width="400">
  2. *Explore some sample data.* You can explore a sample of the data by pressing `sample`.
