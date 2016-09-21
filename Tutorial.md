@@ -1,4 +1,4 @@
-# Tutorial
+## Overview
 
 MacroBase provides a range of functionality, including exploratory data analysis and specialized operators for data types including time-series and images. The easiest way to interact with the system is via the exploratory GUI, which we describe below. Most of the advanced functionality hasn't yet made its way to the GUI, so the best way to access it is by emailing us or poking around the repo.
 
