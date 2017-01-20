@@ -40,6 +40,12 @@ You can find a guide to common configuration options in the `docs/` directory in
 
 You can set additional JDBC properties via the `macrobase.loader.jdbc.properties` flag.
 
+For username/password:
+
+    macrobase.loader.db.user: USERNAME
+    macrobase.loader.db.password: PASSWORD
+
+
 *Custom ingesters:* You can also write your own ingester, or use an unofficial one from the `contrib` package. For example, Google has contributed an ingester for their [Stackdriver Monitoring API](https://cloud.google.com/monitoring/api/v3/). You can use this ingester by specifying the fully-qualified class name of the loader:
 
     macrobase.loader.loaderType: macrobase.ingest.GoogleMonitoringIngester
