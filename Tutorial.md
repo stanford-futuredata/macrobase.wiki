@@ -13,6 +13,10 @@ MacroBase provides a range of functionality, including exploratory data analysis
  4. *Start the MacroBase server:* `bin/server.sh`
  5. *Connect to the GUI:* Open [http://localhost:8080/](http://localhost:8080/) in your browser.
 
+## Common issues
+- postgres username / password: edit conf/macrobase.yaml and set the parameters macrobase.loader.db.user and macrobase.loader.db.password
+- data loading issues: try using a csv. See https://github.com/stanford-futuredata/macrobase/wiki/Running-MacroBase-Queries
+
 ## MacroBase Exploratory GUI
  1. *Configure the data source.* MacroBase pulls data from a view defined by the 'Base Query' field. For our demo data, set 'Base Query' to `SELECT * FROM sensor_data_demo;` and press `submit`.
 <img src="img/tutorial/basequery-demo.png" width="400">
