@@ -10,7 +10,7 @@ MacroBase provides a range of functionality, including exploratory data analysis
     - Note: your IDE should have an option to import an existing Maven project. Point the import tool at `macrobase/pom.xml`.
  3. *Load some data.* Set up a postgres server on localhost with a database named `postgres`. Then run `python tools/load_demo.py`.
    - Note: to manually inspect the data: `psql postgres` then run `\d sensor_data_demo;` or `SELECT * FROM sensor_data_demo LIMIT 10;`
- 4. *Start the MacroBase server:* `bin/server.sh`
+ 4. *Start the MacroBase server:* `bin/frontend.sh`
  5. *Connect to the GUI:* Open [http://localhost:8080/](http://localhost:8080/) in your browser.
 
 ## Common issues
