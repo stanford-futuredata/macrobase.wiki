@@ -1,1 +1,1 @@
-A Stanford [Future Data](http://futuredata.io) Project
+A Stanford [FutureData](http://futuredata.stanford.edu) Project
